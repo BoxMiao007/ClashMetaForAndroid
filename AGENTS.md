@@ -35,10 +35,10 @@ ClashMetaForAndroid(CMFA)——Clash.Meta 内核的 Android 代理客户端。�
 
 | 组件 | 位置 | 说明 |
 | ---- | ---- | ---- |
-| JDK 21 | `~/.jdks/jdk-21.0.13+9` | Temurin zip 解压;经 `~/.gradle/gradle.properties` 的 `org.gradle.java.home` 生效;系统默认 Java 25 会被 Gradle 8.10.2 拒绝 |
-| Android SDK | `~/Android/Sdk` | 经 cmdline-tools + sdkmanager 安装:platforms/android-35、build-tools/34.0.0 与 35.0.0、platform-tools、ndk/29.0.14206865;licenses 已接受;仓库 `local.properties`(gitignored)指向它 |
-| Gradle 代理 | `~/.gradle/gradle.properties` | systemProp 指向 `127.0.0.1:7890`;Gradle 不读 http_proxy 环境变量 |
-| Gradle 镜像 | `~/.gradle/init.gradle` | 把 mavenCentral/google/gradlePluginPortal 重写到阿里云镜像,并为所有项目注入 mavenLocal;`~/.m2` 里已手动装入 kaidl 1.15(pom+jar)与 kaidl-runtime 1.15(pom+aar),因其仅发布在 raw.githubusercontent,直连不稳定 |
+| JDK 21 | `~/.jdks/jdk-21.0.13+9` | Temurin zip 解压;经 `D:\dev\env\gradle\gradle.properties` 的 `org.gradle.java.home` 生效;系统默认 Java 25 会被 Gradle 8.10.2 拒绝 |
+| Android SDK | `D:\dev\env\android\Sdk` | 经 cmdline-tools + sdkmanager 安装:platforms/android-35、build-tools/34.0.0 与 35.0.0、platform-tools、ndk/29.0.14206865;licenses 已接受;仓库 `local.properties`(gitignored)与用户级 `ANDROID_HOME`/`ANDROID_SDK_ROOT` 均指向它 |
+| Gradle 代理 | `D:\dev\env\gradle\gradle.properties` | systemProp 指向 `127.0.0.1:7890`;Gradle 不读 http_proxy 环境变量 |
+| Gradle 镜像 | `D:\dev\env\gradle\init.gradle` | 把 mavenCentral/google/gradlePluginPortal 重写到阿里云镜像,并为所有项目注入 mavenLocal;`~/.m2` 里已手动装入 kaidl 1.15(pom+jar)与 kaidl-runtime 1.15(pom+aar),因其仅发布在 raw.githubusercontent,直连不稳定 |
 | Go(编译 core) | `~/go-toolchains/go1.26-patched` | MetaCubeX go1.26.10 预构建(`gh release view build --repo MetaCubeX/go` 取 `go1.26.windows-amd64.zip`)+ 仓库 `.github/patch/` 两个补丁(解压后 cd 进目录 `patch -p1` 应用);编译 core 前 `export PATH="$HOME/go-toolchains/go1.26-patched/bin:$PATH"`,**并必须 `export GOPROXY=https://goproxy.cn,direct`**(Go 不读 Gradle 代理,`proxy.golang.org` 直连不通,2026-11-04 实测踩坑) |
 | 子模块 | `core/src/foss/golang/clash` | mihomo Alpha 分支;新 clone 后先 `git submodule update --init --recursive`(2026-11-09 实测已 init,可直接打包) |
 
